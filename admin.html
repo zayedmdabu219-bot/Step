@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taja Viral Links — Admin Panel</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
+  color: #172033;
+  background:
+    radial-gradient(circle at 10% 10%, #d9edff 0%, transparent 35%),
+    radial-gradient(circle at 90% 85%, #e7e0ff 0%, transparent 35%),
+    linear-gradient(135deg, #eef6ff, #f8fbff, #e9f2ff);
+}
+
+.panel {
+  width: 100%;
+  max-width: 640px;
+  margin: 20px auto;
+  padding: 27px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 25px;
+  background: rgba(255,255,255,.66);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow:
+    0 15px 45px rgba(55,90,140,.12),
+    inset 0 1px 2px rgba(255,255,255,.9);
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 800;
+  color: #2685e9;
+  margin-bottom: 8px;
+  letter-spacing: .3px;
+}
+
+h1 {
+  font-size: 20px;
+  margin-bottom: 25px;
+  color: #1b2940;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #53647b;
+  margin-bottom: 8px;
+}
+
+.field input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 13px;
+  border: 1px solid rgba(180,200,225,.65);
+  background: rgba(255,255,255,.75);
+  color: #172033;
+  font-size: 14px;
+  outline: none;
+  transition: .25s;
+}
+
+.field input:focus {
+  border-color: #55a7ff;
+  box-shadow: 0 0 0 4px rgba(65,150,255,.12);
+  background: #fff;
+}
+
+.field input::placeholder {
+  color: #9baabd;
+}
+
+.field input[type="file"] {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.btn {
+  border: none;
+  border-radius: 13px;
+  padding: 13px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn-green {
+  width: 100%;
+  color: #fff;
+  background: linear-gradient(135deg,#45a5ff,#2779e8);
+  box-shadow: 0 7px 18px rgba(39,121,232,.23);
+}
+
+.btn-green:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(39,121,232,.32);
+}
+
+.btn-red {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  color: #fff;
+  background: linear-gradient(135deg,#ff6878,#e33b53);
+  box-shadow: 0 5px 12px rgba(227,59,83,.15);
+}
+
+.btn-red:hover {
+  transform: scale(1.04);
+}
+
+/* Edit Button */
+
+.btn-edit {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  color: #fff;
+  background: linear-gradient(135deg,#45a5ff,#2779e8);
+  box-shadow: 0 5px 12px rgba(39,121,232,.15);
+}
+
+.btn-edit:hover {
+  transform: scale(1.04);
+}
+
+.edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cancel-edit {
+  display: none;
+  width: 100%;
+  margin-top: 10px;
+  color: #53647b;
+  background: #e8eef6;
+}
+
+.cancel-edit.show {
+  display: block;
+}
+
+.video-list {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  background: rgba(255,255,255,.75);
+  border: 1px solid rgba(200,215,235,.7);
+  border-radius: 15px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 5px 15px rgba(50,80,120,.06);
+}
+
+.item strong {
+  display: block;
+  color: #263750;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.item small {
+  display: block;
+  color: #7a8ba2;
+  font-size: 12px;
+  word-break: break-all;
+  margin-top: 6px;
+}
+
+@media(max-width:480px) {
+  body {
+    padding: 12px 10px;
+  }
+
+  .panel {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .item {
+    padding: 12px;
+  }
+
+  .edit-actions {
+    gap: 6px;
+  }
+
+  .btn-edit,
+  .btn-red {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel" id="loginPanel">
+  <div class="brand">Taja Viral Links</div>
+  <h1>Admin Login</h1>
+
+  <div class="field">
+    <label for="adminPin">Admin PIN</label>
+    <input id="adminPin" placeholder="পিন দিন" type="password">
+  </div>
+
+  <button class="btn btn-green" onclick="checkPin()" type="button">
+    Enter Admin Panel
+  </button>
+</div>
+
+<div class="panel" id="adminPanel" style="display:none;">
+  <div class="brand">Taja Viral Links</div>
+  <h1>Admin Panel — Post Upload &amp; Manage</h1>
+
+  <div class="field">
+    <label for="postTitle">টাইটেল</label>
+    <input id="postTitle" placeholder="পোস্টের টাইটেল লিখুন" type="text">
+  </div>
+
+  <div class="field">
+    <label for="imgUrl">ইমেজ (ছবির URL দিন অথবা ফাইল সিলেক্ট করুন)</label>
+    <input id="imgUrl" placeholder="https://example.com/image.jpg" type="text" style="margin-bottom:8px;">
+    <input accept="image/*" id="imgFile" type="file">
+  </div>
+
+  <div class="field">
+    <label for="vidLink">ভিডিওর লিংক</label>
+    <input id="vidLink" placeholder="https://t.me/... অথবা ভিডিও লিংক" type="text">
+  </div>
+
+  <div class="field">
+    <label for="adCount">কয়টা অ্যাড শো করবে</label>
+    <input id="adCount" min="1" placeholder="যেমন: 1, 3 বা 5" type="number" value="1">
+  </div>
+
+  <button class="btn btn-green" id="submitBtn" onclick="uploadVideo()" type="button">
+    Add Post
+  </button>
+
+  <button class="btn cancel-edit" id="cancelEditBtn" onclick="cancelEdit()" type="button">
+    Cancel Edit
+  </button>
+
+  <div class="video-list" id="adminList"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+
+var ADMIN_PIN = "5842";
+
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBtwqziRBVVxo2Wr8nhH4r0krcA_4MN8eQ",
+  authDomain: "telegram-3a63b.firebaseapp.com",
+  databaseURL: "https://telegram-3a63b-default-rtdb.firebaseio.com",
+  projectId: "telegram-3a63b",
+  storageBucket: "telegram-3a63b.firebasestorage.app",
+  messagingSenderId: "1093637399822",
+  appId: "1:1093637399822:web:0714496bcf207ef78c235f",
+  measurementId: "G-W4DDB1J0VX"
+};
+
+if(!firebase.apps.length){
+  firebase.initializeApp(FIREBASE_CONFIG);
+}
+
+var db = firebase.database();
+var videosRef = db.ref("taja_viral_links/videos");
+
+/* Currently Editing Post */
+
+var editingKey = null;
+var editingImage = "";
+
+/* Login */
+
+function checkPin() {
+
+  var val = document.getElementById("adminPin").value;
+
+  if (val === ADMIN_PIN) {
+
+    document.getElementById("loginPanel").style.display = "none";
+    document.getElementById("adminPanel").style.display = "block";
+
+  } else {
+
+    alert("ভুল পিন!");
+
+  }
+}
+
+/* Reset Form */
+
+function resetForm() {
+
+  document.getElementById("postTitle").value = "";
+  document.getElementById("imgUrl").value = "";
+  document.getElementById("imgFile").value = "";
+  document.getElementById("vidLink").value = "";
+  document.getElementById("adCount").value = "1";
+
+  editingKey = null;
+  editingImage = "";
+
+  document.getElementById("submitBtn").textContent = "Add Post";
+
+  document.getElementById("cancelEditBtn").classList.remove("show");
+}
+
+/* Cancel Editing */
+
+function cancelEdit() {
+
+  resetForm();
+
+  alert("এডিট বাতিল করা হয়েছে।");
+
+}
+
+/* Add New Post */
+
+function pushToFirebase(postTitle, imageStr, videoLink, adsCount) {
+
+  videosRef.push({
+
+    title: postTitle,
+    image: imageStr,
+    videoLink: videoLink,
+    adsCount: adsCount,
+    createdAt: Date.now()
+
+  }).then(function() {
+
+    resetForm();
+
+    alert("পোস্ট অ্যাড হয়েছে!");
+
+  }).catch(function(err) {
+
+    alert("Error: " + err.message);
+
+  });
+
+}
+
+/* Update Existing Post */
+
+function updateFirebasePost(postTitle, imageStr, videoLink, adsCount) {
+
+  if(!editingKey) return;
+
+  var key = editingKey;
+
+  videosRef.child(key).update({
+
+    title: postTitle,
+    image: imageStr,
+    videoLink: videoLink,
+    adsCount: adsCount
+
+  }).then(function() {
+
+    resetForm();
+
+    alert("পোস্ট সফলভাবে আপডেট হয়েছে!");
+
+  }).catch(function(err) {
+
+    alert("Update Error: " + err.message);
+
+  });
+
+}
+
+/* Upload / Update */
+
+function uploadVideo() {
+
+  var postTitle = document.getElementById("postTitle").value.trim() || "Taja Viral Post";
+
+  var imgUrl = document.getElementById("imgUrl").value.trim();
+
+  var imgFile = document.getElementById("imgFile").files[0];
+
+  var vidLink = document.getElementById("vidLink").value.trim();
+
+  var adsCount = parseInt(document.getElementById("adCount").value, 10);
+
+  if (!vidLink) {
+
+    alert("ভিডিওর লিংক দিন।");
+    return;
+
+  }
+
+  if (!adsCount || adsCount < 1) {
+
+    adsCount = 1;
+
+  }
+
+  var submitBtn = document.getElementById("submitBtn");
+
+  submitBtn.disabled = true;
+
+  /* If a new image file is selected */
+
+  if (imgFile) {
+
+    var reader = new FileReader();
+
+    reader.onload = function(e) {
+
+      if(editingKey) {
+
+        updateFirebasePost(postTitle, e.target.result, vidLink, adsCount);
+
+      } else {
+
+        pushToFirebase(postTitle, e.target.result, vidLink, adsCount);
+
+      }
+
+      submitBtn.disabled = false;
+
+    };
+
+    reader.onerror = function() {
+
+      submitBtn.disabled = false;
+
+      alert("ছবি পড়তে সমস্যা হয়েছে।");
+
+    };
+
+    reader.readAsDataURL(imgFile);
+
+    return;
+
+  }
+
+  /* Editing existing post */
+
+  if(editingKey) {
+
+    var finalImg = imgUrl || editingImage;
+
+    updateFirebasePost(postTitle, finalImg, vidLink, adsCount);
+
+  } else {
+
+    /* Adding new post */
+
+    var finalImg = imgUrl || "https://via.placeholder.com/640x360/151a24/ffffff?text=Taja+Viral+Links";
+
+    pushToFirebase(postTitle, finalImg, vidLink, adsCount);
+
+  }
+
+  submitBtn.disabled = false;
+
+}
+
+/* Edit Post */
+
+function editVideo(key) {
+
+  videosRef.child(key).once("value").then(function(snapshot) {
+
+    var item = snapshot.val();
+
+    if(!item) {
+
+      alert("পোস্টটি পাওয়া যায়নি।");
+
+      return;
+
+    }
+
+    editingKey = key;
+    editingImage = item.image || "";
+
+    document.getElementById("postTitle").value = item.title || "";
+
+    /* Keep existing image unless a new one is selected */
+
+    document.getElementById("imgUrl").value = "";
+
+    document.getElementById("imgUrl").placeholder =
+      "নতুন ছবির URL দিন, না দিলে আগের ছবি থাকবে";
+
+    document.getElementById("imgFile").value = "";
+
+    document.getElementById("vidLink").value = item.videoLink || "";
+
+    document.getElementById("adCount").value = item.adsCount || 1;
+
+    document.getElementById("submitBtn").textContent = "Update Post";
+
+    document.getElementById("cancelEditBtn").classList.add("show");
+
+    document.getElementById("adminPanel").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }).catch(function(err) {
+
+    alert("পোস্ট লোড করা যায়নি: " + err.message);
+
+  });
+
+}
+
+/* Delete Post */
+
+function deleteVideo(key) {
+
+  if(!confirm("আপনি কি নিশ্চিত এই পোস্টটি ডিলিট করতে চান?")) {
+    return;
+  }
+
+  videosRef.child(key).remove().then(function() {
+
+    if(editingKey === key) {
+      resetForm();
+    }
+
+    alert("পোস্ট ডিলিট হয়েছে!");
+
+  }).catch(function(err) {
+
+    alert("Delete Error: " + err.message);
+
+  });
+
+}
+
+/* Display Posts */
+
+videosRef.on("value", function(snapshot) {
+
+  var listEl = document.getElementById("adminList");
+
+  listEl.innerHTML = "";
+
+  var data = snapshot.val();
+
+  if (!data) return;
+
+  var entries = Object.keys(data).map(function(key) {
+
+    return Object.assign({key:key}, data[key]);
+
+  }).sort(function(a,b) {
+
+    return (b.createdAt || 0) - (a.createdAt || 0);
+
+  });
+
+  entries.forEach(function(item) {
+
+    var row = document.createElement("div");
+
+    row.className = "item";
+
+    var info = document.createElement("div");
+
+    var topText = document.createElement("strong");
+
+    topText.textContent =
+      (item.title || "Taja Viral Post") +
+      " — অ্যাড লাগবে: " + (item.adsCount || 1) + " টি";
+
+    var subText = document.createElement("small");
+
+    subText.textContent = item.videoLink || "";
+
+    info.appendChild(topText);
+    info.appendChild(subText);
+
+    /* Action Buttons */
+
+    var actions = document.createElement("div");
+
+    actions.className = "edit-actions";
+
+    /* Edit Button */
+
+    var editBtn = document.createElement("button");
+
+    editBtn.className = "btn btn-edit";
+
+    editBtn.type = "button";
+
+    editBtn.textContent = "Edit";
+
+    editBtn.onclick = function() {
+
+      editVideo(item.key);
+
+    };
+
+    /* Delete Button */
+
+    var delBtn = document.createElement("button");
+
+    delBtn.className = "btn btn-red";
+
+    delBtn.type = "button";
+
+    delBtn.textContent = "Delete";
+
+    delBtn.onclick = function() {
+
+      deleteVideo(item.key);
+
+    };
+
+    actions.appendChild(editBtn);
+    actions.appendChild(delBtn);
+
+    row.appendChild(info);
+    row.appendChild(actions);
+
+    listEl.appendChild(row);
+
+  });
+
+});
+
+</script>
+
+</body>
+  </html>
+  
